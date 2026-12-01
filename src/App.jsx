@@ -12,7 +12,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export function App() {
   const whatsappUrl = buildWhatsAppUrl(
-    'Hi Aquascape Bengaluru! I saw your Coming Soon page and would like to enquire about fishes, shrimps, plants, ready aquariums, or natural fish food.'
+    'Hi AquaBreeds Bengaluru! I saw your Coming Soon page and would like to enquire about fishes, shrimps, plants, ready aquariums, or natural fish food.'
   );
 
   return (
@@ -45,7 +45,7 @@ export function App() {
                 </svg>
               </div>
               <span className="font-display text-2xl font-semibold tracking-wide text-emerald-50">
-                Aquascape
+                AquaBreeds
               </span>
               <span className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -143,7 +143,7 @@ export function App() {
 
               <div className="h-[270px] w-full bg-[#061815] sm:h-[300px]">
                 <iframe
-                  title="Aquascape Bengaluru on Google Maps"
+                  title="AquaBreeds Bengaluru on Google Maps"
                   src={GOOGLE_MAPS_EMBED_URL}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -170,7 +170,7 @@ export function App() {
 
       {/* Subtle Bottom Line */}
       <footer className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-5 pb-6 text-[11px] text-emerald-100/45 sm:px-8">
-        <span>© {CURRENT_YEAR} Aquascape Bengaluru</span>
+        <span>© {CURRENT_YEAR} AquaBreeds Bengaluru</span>
         <span>Bangalore Only • 1-Day Delivery • {DISPLAY_PHONE}</span>
       </footer>
     </div>

@@ -1,16 +1,14 @@
-# React + Vite
+# AquaBreeds Bengaluru
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Single-screen **Coming Soon** landing page for **AquaBreeds** — exotic aquarium fishes, dwarf shrimps, live aquatic plants, ready-to-keep aquariums, and natural fish food with **1-Day (Same-Day) Delivery in Bangalore**.
 
-Currently, two official plugins are available:
+## Features
+- **WhatsApp Direct Contact:** `+91 74110 62397` (`https://wa.me/917411062397`)
+- **Google Maps:** Embedded Bengaluru location + [Open in Google Maps](https://maps.app.goo.gl/UGxFKvAf8SeYUA2f7)
+- **Tech Stack:** React 19, Vite, Tailwind CSS v4, Lucide icons
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Development
+```bash
+npm install
+npm run dev
+```
