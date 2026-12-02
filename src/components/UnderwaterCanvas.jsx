@@ -1,9 +1,22 @@
 import { useEffect, useRef } from 'react';
+import {
+  createInitialBubbles,
+  createInitialFish,
+  drawFish,
+  updateFishPhysics,
+} from '../canvas/fishSimulation';
+import {
+  drawLightShafts,
+  drawPointerGlow,
+  updateAndDrawAmbientBubbles,
+  updateAndDrawBurstBubbles,
+  updateAndDrawRipples,
+} from '../canvas/underwaterEffects';
 
-/**
- * Interactive ambient underwater canvas rendering gentle volumetric light rays,
- * rising oxygen micro-bubbles, and graceful schooling fish silhouettes.
- */
+const GLOW_RADIUS = 135;
+const MAX_RIPPLES = 6;
+const MAX_BURST_BUBBLES = 12;
+
 export default function UnderwaterCanvas() {
   const canvasRef = useRef(null);
 
@@ -14,172 +27,167 @@ export default function UnderwaterCanvas() {
     if (!ctx) return;
 
     let animationId = 0;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
-    const mouse = { x: width * 0.5, y: height * 0.4, active: false };
+    const configureCanvasSize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
 
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    configureCanvasSize();
+
+    const pointer = {
+      x: width * 0.5,
+      y: height * 0.4,
+      strength: 0,
+      lastActiveAt: 0,
+      lastRippleX: -999,
+      lastRippleY: -999,
+      lastRippleAt: 0,
+      lastTouchAt: 0,
+    };
+
+    const ripples = [];
+    const burstBubbles = [];
+    const fishes = createInitialFish(width, height);
+    const bubbles = createInitialBubbles(width, height);
+
+    const spawnRipple = (x, y, isTap) => {
+      if (ripples.length >= MAX_RIPPLES) ripples.shift();
+      ripples.push({
+        x,
+        y,
+        r: isTap ? 8 : 6,
+        maxR: isTap ? 68 : 48,
+        speed: isTap ? 1.6 : 1.15,
+        alpha: isTap ? 0.45 : 0.26,
+      });
+
+      const burstCount = isTap ? 3 : 1;
+      for (let i = 0; i < burstCount; i++) {
+        if (burstBubbles.length >= MAX_BURST_BUBBLES) burstBubbles.shift();
+        burstBubbles.push({
+          x: x + (Math.random() - 0.5) * 22,
+          y: y + (Math.random() - 0.5) * 14,
+          r: 1.2 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -(0.75 + Math.random() * 0.85),
+          alpha: 0.55 + Math.random() * 0.25,
+        });
+      }
+    };
+
+    const activatePointer = (x, y, isTap) => {
+      const now = performance.now();
+      pointer.x = x;
+      pointer.y = y;
+      pointer.strength = 1;
+      pointer.lastActiveAt = now;
+
+      if (isTap) {
+        pointer.lastRippleX = x;
+        pointer.lastRippleY = y;
+        pointer.lastRippleAt = now;
+        spawnRipple(x, y, true);
+        return;
+      }
+
+      const moved = Math.hypot(x - pointer.lastRippleX, y - pointer.lastRippleY);
+      if (moved > 30 && now - pointer.lastRippleAt > 120) {
+        pointer.lastRippleX = x;
+        pointer.lastRippleY = y;
+        pointer.lastRippleAt = now;
+        spawnRipple(x, y, false);
+      }
     };
 
     const handleMouseMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
+      if (performance.now() - pointer.lastTouchAt < 450) return;
+      activatePointer(e.clientX, e.clientY, false);
+    };
+
+    const handleMouseDown = (e) => {
+      if (performance.now() - pointer.lastTouchAt < 450) return;
+      activatePointer(e.clientX, e.clientY, true);
     };
 
     const handleMouseLeave = () => {
-      mouse.active = false;
+      pointer.lastActiveAt = performance.now() - 1200;
     };
 
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mouseleave', handleMouseLeave);
-
-    const bubbleCount = Math.min(48, Math.max(22, Math.floor(width / 35)));
-    const bubbles = Array.from({ length: bubbleCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 1 + Math.random() * 2.8,
-      speed: 0.25 + Math.random() * 0.55,
-      swayAmp: 0.3 + Math.random() * 0.6,
-      swayPhase: Math.random() * Math.PI * 2,
-      alpha: 0.14 + Math.random() * 0.32,
-    }));
-
-    const fishCount = 14;
-    const fishes = Array.from({ length: fishCount }, (_, idx) => {
-      const dir = idx % 2 === 0 ? 1 : -1;
-      return {
-        x: Math.random() * width,
-        y: height * (0.14 + Math.random() * 0.68),
-        vx: dir * (0.45 + Math.random() * 0.65),
-        vy: (Math.random() - 0.5) * 0.16,
-        size: 7 + Math.random() * 7,
-        phase: Math.random() * Math.PI * 2,
-        hue: idx % 4 === 0 ? '#fb7185' : idx % 3 === 0 ? '#5eead4' : '#34d399',
-        alpha: 0.18 + Math.random() * 0.18,
-      };
-    });
-
-    const drawFish = (f, time) => {
-      const angle = Math.atan2(f.vy, f.vx);
-      const tailWag = Math.sin(time * 0.006 + f.phase) * 0.35;
-
-      ctx.save();
-      ctx.translate(f.x, f.y);
-      ctx.rotate(angle);
-      ctx.globalAlpha = f.alpha;
-
-      // Sleek tetra-like silhouette
-      ctx.fillStyle = f.hue;
-      ctx.beginPath();
-      ctx.moveTo(f.size, 0);
-      ctx.quadraticCurveTo(f.size * 0.2, -f.size * 0.42, -f.size * 0.8, 0);
-      ctx.quadraticCurveTo(f.size * 0.2, f.size * 0.42, f.size, 0);
-      ctx.fill();
-
-      // Tail fin
-      ctx.beginPath();
-      ctx.moveTo(-f.size * 0.7, 0);
-      ctx.lineTo(-f.size * 1.35, -f.size * (0.38 + tailWag * 0.3));
-      ctx.lineTo(-f.size * 1.15, 0);
-      ctx.lineTo(-f.size * 1.35, f.size * (0.38 - tailWag * 0.3));
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
+    const handleTouchStart = (e) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      pointer.lastTouchAt = performance.now();
+      activatePointer(touch.clientX, touch.clientY, true);
     };
+
+    const handleTouchMove = (e) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      pointer.lastTouchAt = performance.now();
+      activatePointer(touch.clientX, touch.clientY, false);
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const render = (time) => {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle top caustic light shafts
-      for (let i = 0; i < 4; i++) {
-        const beamX = width * (0.18 + i * 0.22) + Math.sin(time * 0.0004 + i) * 36;
-        const grad = ctx.createLinearGradient(beamX, 0, beamX + 90, height * 0.72);
-        grad.addColorStop(0, 'rgba(52, 211, 153, 0.065)');
-        grad.addColorStop(0.55, 'rgba(45, 212, 191, 0.025)');
-        grad.addColorStop(1, 'rgba(4, 16, 14, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(beamX - 40, 0);
-        ctx.lineTo(beamX + 60, 0);
-        ctx.lineTo(beamX + 200, height * 0.75);
-        ctx.lineTo(beamX - 80, height * 0.75);
-        ctx.closePath();
-        ctx.fill();
+      const idleMs = performance.now() - pointer.lastActiveAt;
+      if (idleMs > 1800) pointer.strength = Math.max(0, pointer.strength - 0.025);
+      else if (idleMs > 900) pointer.strength = Math.max(0.35, pointer.strength - 0.012);
+
+      drawLightShafts(ctx, width, height, time);
+      drawPointerGlow(ctx, pointer, GLOW_RADIUS);
+
+      for (const fish of fishes) {
+        const alphaBoost = updateFishPhysics(fish, pointer, width, height, time);
+        drawFish(ctx, fish, time, alphaBoost);
       }
 
-      // Schooling fish drift + gentle mouse avoidance
-      for (const f of fishes) {
-        if (mouse.active) {
-          const dx = f.x - mouse.x;
-          const dy = f.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 140 && dist > 1) {
-            f.vx += (dx / dist) * 0.035;
-            f.vy += (dy / dist) * 0.035;
-          }
-        }
+      updateAndDrawRipples(ctx, ripples);
+      updateAndDrawBurstBubbles(ctx, burstBubbles);
+      updateAndDrawAmbientBubbles(ctx, bubbles, width, height, time, pointer);
 
-        // Keep speed natural
-        const speed = Math.hypot(f.vx, f.vy);
-        if (speed > 1.35) {
-          f.vx = (f.vx / speed) * 1.35;
-          f.vy = (f.vy / speed) * 1.35;
-        } else if (speed < 0.4) {
-          f.vx *= 1.02;
-        }
-
-        f.vy += Math.sin(time * 0.0015 + f.phase) * 0.003;
-        f.vy *= 0.99;
-
-        f.x += f.vx;
-        f.y += f.vy;
-
-        if (f.x > width + 40) f.x = -40;
-        if (f.x < -40) f.x = width + 40;
-        if (f.y < 50) f.vy += 0.02;
-        if (f.y > height - 60) f.vy -= 0.02;
-
-        drawFish(f, time);
-      }
-
-      // Rising oxygen pearls
-      for (const b of bubbles) {
-        b.y -= b.speed;
-        b.x += Math.sin(time * 0.002 + b.swayPhase) * b.swayAmp * 0.35;
-
-        if (b.y < -12) {
-          b.y = height + 12;
-          b.x = Math.random() * width;
-        }
-
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(167, 243, 208, ${b.alpha})`;
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.28, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(236, 253, 245, ${b.alpha * 1.2})`;
-        ctx.fill();
-      }
-
-      animationId = requestAnimationFrame(render);
+      if (!reducedMotion) animationId = requestAnimationFrame(render);
     };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationId);
+      } else if (!reducedMotion) {
+        cancelAnimationFrame(animationId);
+        animationId = requestAnimationFrame(render);
+      }
+    };
+
+    window.addEventListener('resize', configureCanvasSize);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     animationId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(animationId);
-      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('resize', configureCanvasSize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
     };
   }, []);
 
@@ -187,7 +195,7 @@ export default function UnderwaterCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-85"
+      className="pointer-events-none fixed inset-0 z-0"
     />
   );
 }
