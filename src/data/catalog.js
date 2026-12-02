@@ -4,12 +4,10 @@ export const GOOGLE_MAPS_SHORT_URL = 'https://maps.app.goo.gl/UGxFKvAf8SeYUA2f7'
 export const GOOGLE_MAPS_EMBED_URL =
   'https://www.google.com/maps?q=12.9430734,77.5882967&hl=en&z=16&output=embed';
 
-export const OFFERINGS = [
-  'Aquarium Fishes',
-  'Dwarf Shrimps',
-  'Aquatic Plants',
-  'Ready Aquariums',
-  'Natural Fish Food',
+export const TRUST_HIGHLIGHTS = [
+  'Home-Bred Freshwater Fishes',
+  'Selective Breeding & Raising',
+  'Guaranteed Healthy Stock',
 ];
 
 export function buildWhatsAppUrl(message) {

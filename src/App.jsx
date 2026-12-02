@@ -1,10 +1,10 @@
-import { ExternalLink, MapPin, MessageCircle, Phone, Sparkles, Truck } from 'lucide-react';
+import { CalendarCheck, ExternalLink, MapPin, MessageCircle, Phone, Truck } from 'lucide-react';
 import UnderwaterCanvas from './components/UnderwaterCanvas';
 import {
   DISPLAY_PHONE,
   GOOGLE_MAPS_EMBED_URL,
   GOOGLE_MAPS_SHORT_URL,
-  OFFERINGS,
+  TRUST_HIGHLIGHTS,
   buildWhatsAppUrl,
 } from './data/catalog';
 
@@ -12,7 +12,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export function App() {
   const whatsappUrl = buildWhatsAppUrl(
-    'Hi AquaBreeds Bengaluru! I saw your Coming Soon page and would like to enquire about fishes, shrimps, plants, ready aquariums, or natural fish food.'
+    'Hi AquaBreeds Bengaluru! I saw your website is under development and would like to place a direct order or schedule a visit for your home-bred freshwater fishes.'
   );
 
   return (
@@ -49,28 +49,29 @@ export function App() {
               </span>
               <span className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Coming Soon
+                Website Under Development
               </span>
             </div>
 
             {/* Hero Headline */}
             <h1 className="mt-7 font-display text-5xl leading-[1.03] font-semibold tracking-tight text-emerald-50 sm:text-6xl">
-              Living Underwater Art,{' '}
-              <span className="italic text-emerald-300">Arriving Soon</span>.
+              Home-Bred Freshwater Fishes,{' '}
+              <span className="italic text-emerald-300">Raised with Care</span>.
             </h1>
 
-            {/* Concise Offerings Summary */}
+            {/* Concise Breeding & Direct Order Summary */}
             <p className="mt-4 max-w-xl text-base leading-relaxed text-emerald-100/75 sm:text-[17px]">
-              Bengaluru&apos;s boutique destination for healthy{' '}
-              <span className="text-emerald-100">
-                aquarium fishes, dwarf shrimps, live aquatic plants, ready-to-keep aquariums
-              </span>{' '}
-              and <span className="text-emerald-100">natural fish food</span>.
+              Home-based freshwater fish breeding in Bengaluru—selectively bred, raised, and sold
+              for <span className="text-emerald-100">guaranteed healthy aquarium fishes</span>.
+            </p>
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-emerald-200/80">
+              Our website is currently under development. Kindly order directly on WhatsApp or
+              visit us by prior call or WhatsApp.
             </p>
 
-            {/* Subtle Offerings Pills */}
+            {/* Trust Highlights */}
             <div className="mt-5 flex flex-wrap gap-2">
-              {OFFERINGS.map((item) => (
+              {TRUST_HIGHLIGHTS.map((item) => (
                 <span
                   key={item}
                   className="rounded-full border border-emerald-200/15 bg-white/[0.04] px-3 py-1 text-xs text-emerald-100/80"
@@ -80,21 +81,25 @@ export function App() {
               ))}
             </div>
 
-            {/* Bangalore 1-Day Delivery Highlight */}
-            <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] px-4 py-2.5 text-xs font-medium text-amber-100/90">
+            {/* Delivery & Direct Visit Highlights */}
+            <div className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] px-4 py-2.5 text-xs font-medium text-amber-100/90">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-amber-300" />
-                Bangalore Only
+                Within Bangalore Only 🇮🇳
               </span>
               <span className="text-amber-200/35">•</span>
               <span className="inline-flex items-center gap-1.5">
                 <Truck className="h-3.5 w-3.5 text-emerald-300" />
-                1-Day (Same-Day) Live Delivery
+                Book Today, Get Today
+              </span>
+              <span className="text-amber-200/35">•</span>
+              <span className="inline-flex items-center gap-1.5 text-emerald-200">
+                Free Delivery Above ₹2,500
               </span>
               <span className="text-amber-200/35">•</span>
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
-                WhatsApp Orders Open
+                <CalendarCheck className="h-3.5 w-3.5 text-amber-300" />
+                Visits by Prior Call / WhatsApp
               </span>
             </div>
 
@@ -107,7 +112,7 @@ export function App() {
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-[#032111] shadow-[0_0_32px_rgba(37,211,102,0.35)] transition-all hover:scale-[1.02] hover:bg-[#2fe273]"
               >
                 <MessageCircle className="h-4.5 w-4.5 fill-current" />
-                <span>Contact on WhatsApp</span>
+                <span>Order on WhatsApp</span>
               </a>
 
               <a
@@ -127,7 +132,7 @@ export function App() {
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-emerald-300" />
                   <span className="text-sm font-semibold text-emerald-50">
-                    Bengaluru Location
+                    Visit Us in Bengaluru
                   </span>
                 </div>
                 <a
@@ -152,15 +157,15 @@ export function App() {
                 />
               </div>
 
-              <div className="flex items-center justify-between border-t border-emerald-200/10 bg-[#04100e]/60 px-5 py-3 text-xs text-emerald-100/70">
-                <span>Same-day dispatch across Bangalore</span>
+              <div className="flex items-center justify-between gap-2 border-t border-emerald-200/10 bg-[#04100e]/60 px-5 py-3 text-xs text-emerald-100/70">
+                <span>Visits by prior call or WhatsApp</span>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-emerald-300 hover:text-emerald-200"
+                  className="shrink-0 font-semibold text-emerald-300 hover:text-emerald-200"
                 >
-                  Chat now →
+                  Schedule visit →
                 </a>
               </div>
             </div>
@@ -171,7 +176,9 @@ export function App() {
       {/* Subtle Bottom Line */}
       <footer className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-5 pb-6 text-[11px] text-emerald-100/45 sm:px-8">
         <span>© {CURRENT_YEAR} AquaBreeds Bengaluru</span>
-        <span>Bangalore Only • 1-Day Delivery • {DISPLAY_PHONE}</span>
+        <span>
+          Within Bangalore Only 🇮🇳 • Free Delivery Above ₹2,500 • {DISPLAY_PHONE}
+        </span>
       </footer>
     </div>
   );
