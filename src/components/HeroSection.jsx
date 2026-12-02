@@ -16,8 +16,7 @@ export default function HeroSection({ whatsappUrl }) {
         </h1>
 
         <p className="mt-5 max-w-lg text-base leading-relaxed text-emerald-50/90 sm:text-[17px]">
-          Selectively bred Platinum Balloon Mollies, Fancy Guppies, and Celestial Pearl Danios
-          in Bengaluru—backed by a{' '}
+          Selectively bred freshwater aquarium fishes raised in Bengaluru—backed by a{' '}
           <span className="font-semibold text-emerald-200">
             1-day free replacement or refund
           </span>{' '}

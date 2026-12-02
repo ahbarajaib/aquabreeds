@@ -52,6 +52,11 @@ export default function FishDetailPage({ slug, onNavigate }) {
 
   const selectedPack =
     fish.packs.find((pack) => pack.id === selectedPackId) ?? fish.packs[0];
+  const hasAnyPrice = fish.packs.some(
+    (pack) => typeof pack.price === 'number' && pack.price > 0
+  );
+  const selectedHasPrice =
+    typeof selectedPack?.price === 'number' && selectedPack.price > 0;
   const orderMessage = buildFishOrderMessage(fish, selectedPack);
   const whatsappOrderUrl = buildWhatsAppUrl(orderMessage);
   const otherSpecies = SPECIES.filter((item) => item.slug !== fish.slug);
@@ -125,20 +130,21 @@ export default function FishDetailPage({ slug, onNavigate }) {
               {fish.details || fish.summary}
             </p>
 
-            {/* Pack Pricing Selector */}
+            {/* Pack Selector */}
             <div className="mt-6">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold tracking-wider text-emerald-300 uppercase">
                   Choose Pack Size
                 </span>
                 <span className="text-[11px] text-emerald-100/70">
-                  Prices shown in INR
+                  {hasAnyPrice ? 'Prices shown in INR' : 'Enquire on WhatsApp for pricing'}
                 </span>
               </div>
 
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {fish.packs.map((pack) => {
                   const isSelected = pack.id === selectedPack?.id;
+                  const packHasPrice = typeof pack.price === 'number' && pack.price > 0;
                   return (
                     <button
                       key={pack.id}
@@ -161,9 +167,15 @@ export default function FishDetailPage({ slug, onNavigate }) {
                         )}
                       </div>
 
-                      <span className="mt-2 font-display text-3xl font-semibold text-emerald-300">
-                        ₹{pack.price}
-                      </span>
+                      {packHasPrice ? (
+                        <span className="mt-2 font-display text-3xl font-semibold text-emerald-300">
+                          ₹{pack.price}
+                        </span>
+                      ) : (
+                        <span className="mt-2 text-xs font-medium text-emerald-200/80">
+                          Message for price
+                        </span>
+                      )}
 
                       {pack.badge && (
                         <span className="mt-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
@@ -196,7 +208,9 @@ export default function FishDetailPage({ slug, onNavigate }) {
               >
                 <MessageCircle className="h-4.5 w-4.5 fill-current" />
                 <span>
-                  Order {selectedPack?.label} on WhatsApp — ₹{selectedPack?.price}
+                  {selectedHasPrice
+                    ? `Order ${selectedPack?.label} on WhatsApp — ₹${selectedPack?.price}`
+                    : `Enquire for ${selectedPack?.label} on WhatsApp`}
                 </span>
               </a>
 
@@ -243,11 +257,9 @@ export default function FishDetailPage({ slug, onNavigate }) {
                       <h3 className="font-display text-xl font-semibold text-emerald-50">
                         {other.name}
                       </h3>
-                      {startingPrice !== null && (
-                        <p className="mt-0.5 text-xs font-medium text-emerald-300">
-                          From ₹{startingPrice}
-                        </p>
-                      )}
+                      <p className="mt-0.5 text-xs font-medium text-emerald-300">
+                        {startingPrice !== null ? `From ₹${startingPrice}` : other.tag}
+                      </p>
                     </div>
                   </div>
                   <ArrowRight className="h-4 w-4 shrink-0 text-emerald-300 transition-transform group-hover:translate-x-1" />

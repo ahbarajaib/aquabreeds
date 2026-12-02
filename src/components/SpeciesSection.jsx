@@ -14,7 +14,7 @@ export default function SpeciesSection({ onNavigate }) {
             Species Available
           </h2>
           <p className="mt-1 text-sm text-emerald-100/85">
-            Select a species to view pack pricing (1 fish, 1 pair, 3 pairs) and order on WhatsApp.
+            Select a species to view pack options (1 fish, 1 pair, 3 pairs) and enquire on WhatsApp.
           </p>
         </div>
       </div>
@@ -82,7 +82,7 @@ export default function SpeciesSection({ onNavigate }) {
                 }}
                 className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:border-emerald-300/45 hover:bg-emerald-400/20 hover:text-emerald-100"
               >
-                <span>View Packs &amp; Order</span>
+                <span>View Options &amp; Enquire</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </article>

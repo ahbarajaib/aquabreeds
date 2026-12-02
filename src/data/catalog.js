@@ -27,8 +27,8 @@ export const HERO_TANK_IMAGE = {
 /**
  * SINGLE FILE TO EDIT FOR ALL FISH, PHOTOS, PACKS, PRICES & MESSAGES:
  * - Add/remove objects in SPECIES to create/remove fish cards and /fish/:slug pages.
- * - Update `image` (`avif` + `fallback`), `packs` prices, or `inStock`.
- * - Customize `whatsappTemplate` using `{pack}` and `{price}` placeholders.
+ * - Set numeric `price` on any pack (e.g. price: 150) when finalized to show prices automatically.
+ * - Customize `whatsappTemplate` / `inquiryTemplate` using `{pack}` and `{price}`.
  */
 export const SPECIES = [
   {
@@ -49,10 +49,12 @@ export const SPECIES = [
     details:
       'Selectively raised in our Jayanagar home setup, these Platinum Balloon Mollies feature a bright pearly sheen, compact rounded body, and calm community temperament. Acclimated to Bengaluru tap water so they settle quickly.',
     packs: [
-      { id: '1-fish', label: '1 Fish', price: 80 },
-      { id: '1-pair', label: '1 Pair', price: 150 },
-      { id: '3-pair', label: '3 Pairs', price: 420, badge: 'Popular' },
+      { id: '1-fish', label: '1 Fish', price: null },
+      { id: '1-pair', label: '1 Pair', price: null },
+      { id: '3-pair', label: '3 Pairs', price: null, badge: 'Popular' },
     ],
+    inquiryTemplate:
+      "Hi Anwaar, I'd like to enquire about availability and pricing for {pack} of Platinum Balloon Mollies. Saw this on AquaBreeds.",
     whatsappTemplate:
       "Hi Anwaar, I'd like to order {pack} of Platinum Balloon Mollies (₹{price}). Saw this on AquaBreeds.",
   },
@@ -74,10 +76,12 @@ export const SPECIES = [
     details:
       'Bred in small batches for vivid tail coloration, clean finnage, and strong vitality. Active mid-to-top swimmers that bring constant colour and movement to planted or beginner freshwater tanks.',
     packs: [
-      { id: '1-fish', label: '1 Fish', price: 70 },
-      { id: '1-pair', label: '1 Pair', price: 130 },
-      { id: '3-pair', label: '3 Pairs', price: 360, badge: 'Popular' },
+      { id: '1-fish', label: '1 Fish', price: null },
+      { id: '1-pair', label: '1 Pair', price: null },
+      { id: '3-pair', label: '3 Pairs', price: null, badge: 'Popular' },
     ],
+    inquiryTemplate:
+      "Hi Anwaar, I'd like to check available strains and pricing for {pack} of Fancy Guppies. Saw this on AquaBreeds.",
     whatsappTemplate:
       "Hi Anwaar, I'd like to order {pack} of Fancy Guppies (₹{price}). Please share the strains currently available.",
   },
@@ -99,10 +103,12 @@ export const SPECIES = [
     details:
       'Also known as Galaxy Rasboras, our home-bred Celestial Pearl Danios show crisp golden pearl spotting across slate-blue flanks and bright orange-red fins. Best kept in small shoals inside peaceful nano or planted aquariums.',
     packs: [
-      { id: '1-fish', label: '1 Fish', price: 120 },
-      { id: '1-pair', label: '1 Pair', price: 220 },
-      { id: '3-pair', label: '3 Pairs', price: 620, badge: 'Best for Shoaling' },
+      { id: '1-fish', label: '1 Fish', price: null },
+      { id: '1-pair', label: '1 Pair', price: null },
+      { id: '3-pair', label: '3 Pairs', price: null, badge: 'Best for Shoaling' },
     ],
+    inquiryTemplate:
+      "Hi Anwaar, I'd like to enquire about availability and pricing for {pack} of Celestial Pearl Danios. Saw this on AquaBreeds.",
     whatsappTemplate:
       "Hi Anwaar, I'd like to order {pack} of Celestial Pearl Danios (₹{price}). Saw this on AquaBreeds.",
   },
@@ -149,8 +155,11 @@ export const REVIEWS = [
 ];
 
 export function getLowestPrice(fish) {
-  if (!fish?.packs?.length) return null;
-  return Math.min(...fish.packs.map((pack) => pack.price));
+  const prices = (fish?.packs ?? [])
+    .map((pack) => pack.price)
+    .filter((price) => typeof price === 'number' && price > 0);
+  if (!prices.length) return null;
+  return Math.min(...prices);
 }
 
 export function getFishBySlug(slug) {
@@ -162,6 +171,15 @@ export function buildFishOrderMessage(fish, pack) {
   if (!pack) {
     return `Hi Anwaar, I'd like to check availability and pricing for ${fish.name}.`;
   }
+
+  const hasPrice = typeof pack.price === 'number' && pack.price > 0;
+  if (!hasPrice) {
+    const template =
+      fish.inquiryTemplate ||
+      "Hi Anwaar, I'd like to enquire about availability and pricing for {pack} of {name}.";
+    return template.replaceAll('{pack}', pack.label).replaceAll('{name}', fish.name);
+  }
+
   const template =
     fish.whatsappTemplate ||
     "Hi Anwaar, I'd like to order {pack} of {name} (₹{price}).";
