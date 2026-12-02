@@ -1,6 +1,6 @@
 import { MapPin, MessageCircle, Phone } from 'lucide-react';
-import { DISPLAY_PHONE } from '../data/catalog';
-import { AquariumScene } from './AquariumShowcase';
+import { DISPLAY_PHONE, HERO_TANK_IMAGE } from '../data/catalog';
+import FishPhoto from './FishPhoto';
 
 export default function HeroSection({ whatsappUrl }) {
   return (
@@ -40,7 +40,7 @@ export default function HeroSection({ whatsappUrl }) {
             className="inline-flex items-center gap-2 rounded-full border border-emerald-200/30 bg-[#051815]/95 px-5 py-3.5 text-sm font-semibold text-emerald-50 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-emerald-300/55 hover:bg-[#0b2b25]"
           >
             <Phone className="h-4 w-4 text-emerald-300" />
-            <span>{DISPLAY_PHONE}</span>
+            <span className="select-text">{DISPLAY_PHONE}</span>
           </a>
         </div>
       </div>
@@ -51,12 +51,17 @@ export default function HeroSection({ whatsappUrl }) {
             <span className="text-sm font-semibold text-emerald-50">Our Tank Breeds</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium text-emerald-200">
               <MapPin className="h-3 w-3 text-emerald-300" />
-              Jayanagar 1st Block
+              <span className="select-text">Jayanagar 1st Block</span>
             </span>
           </div>
 
-          <div className="overflow-hidden bg-[#061e1b]">
-            <AquariumScene />
+          <div className="aspect-[2/1] overflow-hidden bg-[#061e1b]">
+            <FishPhoto
+              image={HERO_TANK_IMAGE}
+              name="AquaBreeds planted tank setup"
+              priority
+              className="h-full w-full object-cover object-center"
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-emerald-200/15 bg-[#04100e]/85 px-5 py-3.5 text-xs text-emerald-50/85">

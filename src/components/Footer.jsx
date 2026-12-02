@@ -8,7 +8,8 @@ export default function Footer({ whatsappUrl }) {
   return (
     <footer className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-emerald-200/15 px-5 py-6 text-xs text-emerald-100/75 sm:px-8">
       <span>
-        © {CURRENT_YEAR} AquaBreeds Bengaluru • {PICKUP_AREA}
+        © {CURRENT_YEAR} AquaBreeds Bengaluru •{' '}
+        <span className="select-text">{PICKUP_AREA}</span>
       </span>
       <div className="flex items-center gap-4">
         <a
