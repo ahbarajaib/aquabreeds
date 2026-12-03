@@ -1,5 +1,5 @@
 import { MessageCircle } from 'lucide-react';
-import { INSTAGRAM_URL, PICKUP_AREA } from '../data/catalog';
+import { INSTAGRAM_URL, PICKUP_AREA } from '../data/siteConfig';
 import { InstagramIcon } from './Icons';
 
 const CURRENT_YEAR = new Date().getFullYear();

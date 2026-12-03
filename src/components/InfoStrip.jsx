@@ -19,11 +19,11 @@ export default function InfoStrip() {
       <div className="flex items-start gap-2.5 px-4 py-4 lg:px-5">
         <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-amber-300" />
         <div>
-          <p className="text-sm font-semibold text-emerald-50">
-            Free Delivery Above ₹2,500
+          <p className="text-sm font-semibold text-emerald-50 select-text">
+            Jayanagar 1st Block
           </p>
           <p className="mt-0.5 text-[12px] leading-snug text-emerald-100/80">
-            Or pick up at Jayanagar 1st Block by prior call
+            Visits &amp; pickups by prior call or WhatsApp
           </p>
         </div>
       </div>

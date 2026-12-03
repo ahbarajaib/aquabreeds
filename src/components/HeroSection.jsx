@@ -1,5 +1,5 @@
 import { MapPin, MessageCircle, Phone } from 'lucide-react';
-import { DISPLAY_PHONE, HERO_TANK_IMAGE } from '../data/catalog';
+import { DISPLAY_PHONE, HERO_TANK_IMAGE } from '../data/siteConfig';
 import FishPhoto from './FishPhoto';
 
 export default function HeroSection({ whatsappUrl }) {
@@ -31,7 +31,7 @@ export default function HeroSection({ whatsappUrl }) {
             className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-[#032111] shadow-[0_0_32px_rgba(37,211,102,0.35)] transition-all hover:scale-[1.02] hover:bg-[#2fe273]"
           >
             <MessageCircle className="h-4.5 w-4.5 fill-current" />
-            <span>Order on WhatsApp</span>
+            <span>Contact on WhatsApp</span>
           </a>
 
           <a
@@ -47,7 +47,9 @@ export default function HeroSection({ whatsappUrl }) {
       <div className="lg:col-span-6">
         <div className="glass-panel overflow-hidden rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
           <div className="flex items-center justify-between gap-2 border-b border-emerald-200/15 px-5 py-3.5">
-            <span className="text-sm font-semibold text-emerald-50">Our Breeding Setup</span>
+            <span className="text-sm font-semibold text-emerald-50">
+              Home Aquarium Setup
+            </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium text-emerald-200">
               <MapPin className="h-3 w-3 text-emerald-300" />
               <span className="select-text">Jayanagar 1st Block</span>
@@ -71,7 +73,7 @@ export default function HeroSection({ whatsappUrl }) {
               rel="noopener noreferrer"
               className="shrink-0 font-semibold text-emerald-300 hover:text-emerald-200"
             >
-              Check live stock →
+              Message us →
             </a>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { ORDER_STEPS } from '../data/catalog';
+import { ORDER_STEPS } from '../data/siteConfig';
 
 export default function OrderingSteps() {
   return (

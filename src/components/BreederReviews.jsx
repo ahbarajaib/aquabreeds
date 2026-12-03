@@ -1,5 +1,5 @@
 import { Quote } from 'lucide-react';
-import { INSTAGRAM_URL, PICKUP_AREA, REVIEWS } from '../data/catalog';
+import { INSTAGRAM_URL, PICKUP_AREA, REVIEWS } from '../data/siteConfig';
 import { InstagramIcon } from './Icons';
 
 export default function BreederReviews() {
