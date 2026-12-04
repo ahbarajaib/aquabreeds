@@ -15,7 +15,7 @@ export default function HeroSection({ whatsappUrl }) {
           <span className="italic text-emerald-300">Raised with Care</span>.
         </h1>
 
-        <p className="mt-5 max-w-lg text-base leading-relaxed text-emerald-50/90 sm:text-[17px]">
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-emerald-50/90 sm:text-[17px]">
           Selectively bred freshwater aquarium fishes raised in Bengaluru—backed by a{' '}
           <span className="font-semibold text-emerald-200">
             1-day free replacement or refund
