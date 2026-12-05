@@ -1,0 +1,95 @@
+{
+  "categories": [
+    { "id": "all", "label": "All" },
+    { "id": "corydoras", "label": "Corydoras" },
+    { "id": "plecos", "label": "Plecos" },
+    { "id": "guppies", "label": "Guppies" },
+    { "id": "rasboras-danios", "label": "Rasboras & Danios" }
+  ],
+  "items": [
+    {
+      "id": "purple-berry-dragon-guppy",
+      "name": "Purple Berry Dragon Guppy",
+      "category": "guppies",
+      "categoryLabel": "Guppies",
+      "price": 200,
+      "unit": "for pair",
+      "image": "purple-berry-dragon-guppy",
+      "width": 548,
+      "height": 496,
+      "note": "Selectively paired in my home racks for deep berry-violet dragon scaling and lively, hardy pairs."
+    },
+    {
+      "id": "l183-starlight-pleco",
+      "name": "L183 Starlight Pleco",
+      "category": "plecos",
+      "categoryLabel": "Plecos",
+      "price": 2000,
+      "unit": "each",
+      "image": "l183-starlight-pleco",
+      "width": 640,
+      "height": 640,
+      "note": "Slow-grown in our driftwood tanks until their crisp white-tipped dorsal and tail seams stand out clearly."
+    },
+    {
+      "id": "gold-laser-corydoras",
+      "name": "Gold Laser Corydoras (CW010)",
+      "category": "corydoras",
+      "categoryLabel": "Corydoras",
+      "price": 2000,
+      "unit": "for pair",
+      "image": "gold-laser-corydoras",
+      "width": 640,
+      "height": 640,
+      "note": "Raised in my shaded Jayanagar bottom-dweller setup—their metallic gold dorsal stripe glows nicely once settled."
+    },
+    {
+      "id": "julii-corydoras",
+      "name": "Julii Corydoras",
+      "category": "corydoras",
+      "categoryLabel": "Corydoras",
+      "price": 450,
+      "unit": "for pair",
+      "image": "julii-corydoras",
+      "width": 400,
+      "height": 324,
+      "note": "Hardy home-bred pairs raised on clean sand and sinking micro-pellets that keep busy foraging all day."
+    },
+    {
+      "id": "sterbai-corydoras",
+      "name": "Sterbai Corydoras",
+      "category": "corydoras",
+      "categoryLabel": "Corydoras",
+      "price": 450,
+      "unit": "for pair",
+      "image": "sterbai-corydoras",
+      "width": 640,
+      "height": 640,
+      "note": "Raised in warm Bengaluru community water with bright orange pectoral fins—one of our toughest corys."
+    },
+    {
+      "id": "pygmy-corydoras",
+      "name": "Pygmy Corydoras",
+      "category": "corydoras",
+      "categoryLabel": "Corydoras",
+      "price": 1000,
+      "unit": "for 5",
+      "image": "pygmy-corydoras",
+      "width": 640,
+      "height": 640,
+      "note": "Home-bred as tight nano shoalers that swim mid-water just as much as they forage along the substrate."
+    },
+    {
+      "id": "galaxy-rasbora-cpd",
+      "name": "Galaxy Rasbora / Celestial Pearl Danio",
+      "category": "rasboras-danios",
+      "categoryLabel": "Rasboras & Danios",
+      "price": 350,
+      "unit": "for pair",
+      "image": "galaxy-rasbora-cpd",
+      "width": 640,
+      "height": 620,
+      "note": "Bred in moss-heavy home tanks and raised on live micro-foods until their pearl spots and red fins color up."
+    }
+  ]
+}

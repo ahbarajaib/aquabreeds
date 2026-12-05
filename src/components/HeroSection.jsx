@@ -1,6 +1,7 @@
-import { MapPin, MessageCircle, Phone } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 import { DISPLAY_PHONE, HERO_TANK_IMAGE } from '../data/siteConfig';
 import FishPhoto from './FishPhoto';
+import { WhatsAppIcon } from './Icons';
 
 export default function HeroSection({ whatsappUrl }) {
   return (
@@ -30,7 +31,7 @@ export default function HeroSection({ whatsappUrl }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-[#032111] shadow-[0_0_32px_rgba(37,211,102,0.35)] transition-all hover:scale-[1.02] hover:bg-[#2fe273]"
           >
-            <MessageCircle className="h-4.5 w-4.5 fill-current" />
+            <WhatsAppIcon className="h-4.5 w-4.5" />
             <span>Contact on WhatsApp</span>
           </a>
 
@@ -71,9 +72,10 @@ export default function HeroSection({ whatsappUrl }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 font-semibold text-emerald-300 hover:text-emerald-200"
+              className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-emerald-300 hover:text-emerald-200"
             >
-              Message us →
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+              <span>Message us →</span>
             </a>
           </div>
         </div>

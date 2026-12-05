@@ -1,7 +1,6 @@
-import { MessageCircle } from 'lucide-react';
 import logoImg from '../assets/logo-256.png';
 import { INSTAGRAM_URL, PICKUP_AREA } from '../data/siteConfig';
-import { InstagramIcon } from './Icons';
+import { InstagramIcon, WhatsAppIcon } from './Icons';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -46,7 +45,7 @@ export default function Footer({ whatsappUrl }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-emerald-200 hover:text-emerald-100"
         >
-          <MessageCircle className="h-3.5 w-3.5" />
+          <WhatsAppIcon className="h-3.5 w-3.5" />
           <span>WhatsApp</span>
         </a>
       </div>

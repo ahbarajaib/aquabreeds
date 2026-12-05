@@ -1,4 +1,5 @@
 import BreederReviews from './components/BreederReviews';
+import CatalogSection from './components/CatalogSection';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -19,6 +20,7 @@ export function App() {
         <Header />
         <HeroSection whatsappUrl={whatsappUrl} />
         <InfoStrip />
+        <CatalogSection />
         <OrderingSteps />
         <BreederReviews />
       </main>
