@@ -6,7 +6,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer({ whatsappUrl }) {
   return (
-    <footer className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-emerald-200/15 px-5 py-6 text-xs text-emerald-100/75 sm:px-8 lg:px-10">
+    <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 border-t border-emerald-200/15 px-4 py-6 text-xs text-emerald-100/75 sm:flex-row sm:items-center sm:px-8 lg:px-10">
       <div className="flex flex-wrap items-center gap-3">
         <img
           src={logoImg}
@@ -29,12 +29,12 @@ export default function Footer({ whatsappUrl }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-5">
         <a
           href={INSTAGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-emerald-200 hover:text-emerald-100"
+          className="inline-flex items-center gap-1.5 py-1.5 text-emerald-200 hover:text-emerald-100"
         >
           <InstagramIcon className="h-3.5 w-3.5" />
           <span>Instagram</span>
@@ -43,7 +43,7 @@ export default function Footer({ whatsappUrl }) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-emerald-200 hover:text-emerald-100"
+          className="inline-flex items-center gap-1.5 py-1.5 text-emerald-200 hover:text-emerald-100"
         >
           <WhatsAppIcon className="h-3.5 w-3.5" />
           <span>WhatsApp</span>

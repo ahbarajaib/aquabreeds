@@ -7,7 +7,7 @@ import {
 import FishPhoto from './FishPhoto';
 import { FishSilhouetteIcon, WhatsAppIcon } from './Icons';
 
-export default function CatalogSection() {
+export default function CatalogSection({ whatsappUrl }) {
   const [activeCategory, setActiveCategory] = useState('all');
 
   const categoryCounts = CATALOG_ITEMS.reduce((acc, item) => {
@@ -20,9 +20,11 @@ export default function CatalogSection() {
       ? CATALOG_ITEMS
       : CATALOG_ITEMS.filter((item) => item.category === activeCategory);
 
+  const showFillerCard = activeCategory === 'all' && visibleItems.length % 3 === 1;
+
   return (
     <section id="catalog" aria-labelledby="catalog-heading" className="mt-12">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h2
             id="catalog-heading"
@@ -35,11 +37,11 @@ export default function CatalogSection() {
           </p>
         </div>
 
-        {/* Family / Category Filter Pills */}
+        {/* Family / Category Filter Pills (Single-row horizontal swipe on mobile) */}
         <div
           role="tablist"
           aria-label="Fish categories"
-          className="flex flex-wrap items-center gap-2"
+          className="no-scrollbar -mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
         >
           {CATALOG_CATEGORIES.map((category) => {
             const count =
@@ -55,7 +57,7 @@ export default function CatalogSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
                   isActive
                     ? 'border-emerald-300 bg-emerald-400/20 text-emerald-100 shadow-[0_0_20px_rgba(52,211,153,0.18)]'
                     : 'border-emerald-200/20 bg-[#061c18]/80 text-emerald-100/75 hover:border-emerald-300/40 hover:text-emerald-100'
@@ -76,14 +78,14 @@ export default function CatalogSection() {
       </div>
 
       {/* Catalog Grid */}
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {visibleItems.map((fish) => (
           <article
             key={fish.id}
-            className="glass-panel group flex flex-col justify-between rounded-2xl p-5 transition-colors hover:border-emerald-300/35"
+            className="glass-panel group flex flex-col justify-between rounded-2xl p-4 transition-colors hover:border-emerald-300/35 sm:p-5"
           >
             <div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-emerald-200/15 bg-[#051a17]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-emerald-200/15 bg-[#051a17] sm:aspect-[4/3]">
                 <FishPhoto
                   image={fish.imageAsset}
                   name={fish.name}
@@ -94,15 +96,15 @@ export default function CatalogSection() {
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display text-2xl leading-snug font-semibold text-emerald-50">
+              <h3 className="mt-3.5 font-display text-2xl leading-snug font-semibold text-emerald-50 sm:mt-4">
                 {fish.name}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-emerald-100/85">
+              <p className="mt-1.5 text-sm leading-relaxed text-emerald-100/85 sm:mt-2">
                 {fish.note}
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3 border-t border-emerald-200/15 pt-4">
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-emerald-200/15 pt-3.5 sm:mt-5 sm:pt-4">
               <div>
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-2xl font-bold tracking-tight text-emerald-300">
@@ -138,6 +140,54 @@ export default function CatalogSection() {
             </div>
           </article>
         ))}
+
+        {showFillerCard && (
+          <aside className="glass-panel hidden flex-col justify-between rounded-2xl p-6 lg:col-span-2 lg:flex">
+            <div>
+              <span className="inline-flex rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium text-emerald-200">
+                Live Tank Videos &amp; Custom Quantities
+              </span>
+              <h3 className="mt-4 font-display text-3xl font-semibold text-emerald-50">
+                Looking for another species or custom quantity?
+              </h3>
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-emerald-100/85">
+                I breed small rotating batches in Jayanagar 1st Block—message on WhatsApp for
+                current tank videos, mixed community packs, or free delivery on Bengaluru orders
+                above ₹2,500.
+              </p>
+
+              <ul className="mt-5 grid grid-cols-3 gap-3 text-xs text-emerald-100/85">
+                <li className="rounded-xl border border-emerald-200/15 bg-[#051a17]/75 px-3.5 py-2.5">
+                  <p className="font-semibold text-emerald-200">Tank Videos</p>
+                  <p className="mt-0.5 text-emerald-100/75">See your exact batch before dispatch</p>
+                </li>
+                <li className="rounded-xl border border-emerald-200/15 bg-[#051a17]/75 px-3.5 py-2.5">
+                  <p className="font-semibold text-emerald-200">Custom Quantities</p>
+                  <p className="mt-0.5 text-emerald-100/75">Ask for singles, groups, or mix packs</p>
+                </li>
+                <li className="rounded-xl border border-emerald-200/15 bg-[#051a17]/75 px-3.5 py-2.5">
+                  <p className="font-semibold text-emerald-200">Free Above ₹2,500</p>
+                  <p className="mt-0.5 text-emerald-100/75">Same-day Rapido / Porter delivery</p>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-emerald-200/15 pt-5">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#032111] shadow-[0_0_24px_rgba(37,211,102,0.28)] transition-all hover:scale-[1.02] hover:bg-[#2fe273]"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Request Live Tank Videos on WhatsApp</span>
+              </a>
+              <span className="text-xs text-emerald-100/75">
+                Usually replies within minutes
+              </span>
+            </div>
+          </aside>
+        )}
       </div>
     </section>
   );

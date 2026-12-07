@@ -10,18 +10,22 @@ function normalizeAngle(angle) {
 }
 
 export function createInitialFish(width, height) {
+  const isMobile = width < 640;
+  const fishCount = isMobile ? 8 : 12;
+  const scaleFactor = isMobile ? 0.78 : 1;
   const speciesCycle = ['molly', 'guppy', 'cpd'];
-  return Array.from({ length: 12 }, (_, idx) => {
+
+  return Array.from({ length: fishCount }, (_, idx) => {
     const species = speciesCycle[idx % speciesCycle.length];
     const dir = idx % 2 === 0 ? 1 : -1;
     const baseAngle = dir === 1 ? 0 : Math.PI;
     const angle = normalizeAngle(baseAngle + (Math.random() - 0.5) * 0.24);
     const scale =
-      species === 'molly'
+      (species === 'molly'
         ? 0.62 + Math.random() * 0.2
         : species === 'guppy'
           ? 0.66 + Math.random() * 0.22
-          : 0.78 + Math.random() * 0.24;
+          : 0.78 + Math.random() * 0.24) * scaleFactor;
 
     return {
       species,
@@ -36,7 +40,7 @@ export function createInitialFish(width, height) {
       scale,
       phase: Math.random() * Math.PI * 2,
       wagSpeed: species === 'cpd' ? 0.009 : 0.006,
-      alpha: 0.42 + Math.random() * 0.16,
+      alpha: (isMobile ? 0.3 : 0.42) + Math.random() * 0.14,
     };
   });
 }

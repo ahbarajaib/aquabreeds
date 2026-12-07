@@ -35,7 +35,7 @@ export const ORDER_STEPS = [
     step: '03',
     title: 'Same-Day Delivery or Visit',
     description:
-      'Dispatched via Rapido or Porter across Bengaluru, or visit Jayanagar 1st Block by prior call or WhatsApp.',
+      'Dispatched via Rapido or Porter across Bengaluru (free above ₹2,500), or visit Jayanagar 1st Block by prior call or WhatsApp.',
   },
 ];
 

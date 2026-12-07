@@ -3,7 +3,7 @@ import { LeafIcon } from './Icons';
 
 export default function Header() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4">
+    <header className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
       <div className="flex items-center gap-3.5 sm:gap-4">
         <img
           src={logoImg}
@@ -36,9 +36,9 @@ export default function Header() {
         </div>
       </div>
 
-      <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-[#07211c]/85 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-emerald-200 uppercase backdrop-blur-md">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-        Site Under Development • WhatsApp Orders Open
+      <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-300/30 bg-[#07211c]/85 px-3 py-1.5 text-[10px] font-semibold tracking-wider text-emerald-200 uppercase backdrop-blur-md sm:px-3.5 sm:text-[11px]">
+        <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400" />
+        Site Under Development • WhatsApp Open
       </span>
     </header>
   );

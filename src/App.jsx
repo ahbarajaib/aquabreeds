@@ -16,11 +16,11 @@ export function App() {
       <UnderwaterCanvas />
       <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.14),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(20,184,166,0.09),_transparent_55%)]" />
 
-      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-8 lg:px-10 lg:py-12">
         <Header />
         <HeroSection whatsappUrl={whatsappUrl} />
         <InfoStrip />
-        <CatalogSection />
+        <CatalogSection whatsappUrl={whatsappUrl} />
         <OrderingSteps />
         <BreederReviews />
       </main>
