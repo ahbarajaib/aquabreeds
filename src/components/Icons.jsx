@@ -52,3 +52,16 @@ export function WhatsAppIcon({ className }) {
     </svg>
   );
 }
+
+export function FishSilhouetteIcon({ className }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M22 8c-2.8-3.6-6.6-5.2-10.6-4.8-2.2.2-4.2 1.2-5.7 2.6L1.8 3.2 3.2 8l-1.4 4.8 3.9-2.6c1.5 1.4 3.5 2.4 5.7 2.6C15.4 13.2 19.2 11.6 22 8Zm-5-.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" />
+    </svg>
+  );
+}
