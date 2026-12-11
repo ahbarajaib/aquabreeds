@@ -19,6 +19,10 @@
     {
       "id": "rasboras-danios",
       "label": "Rasboras & Danios"
+    },
+    {
+      "id": "cichlids",
+      "label": "Cichlids"
     }
   ],
   "items": [
@@ -112,6 +116,19 @@
       "width": 640,
       "height": 620,
       "note": "Bred in moss-heavy home tanks and raised on live micro-foods until their pearl spots and red fins color up."
+    },
+    {
+      "id": "leleupi-lemon-cichlid",
+      "name": "Leleupi / Lemon Cichlid",
+      "category": "cichlids",
+      "categoryLabel": "Cichlids",
+      "price": 750,
+      "unit": "for pair",
+      "count": 2,
+      "image": "leleupi-lemon-cichlid",
+      "width": 640,
+      "height": 550,
+      "note": "Raised in my Tanganyikan cave setup on sand—bright lemon-yellow fish with curious, rock-exploring personalities."
     }
   ]
 }

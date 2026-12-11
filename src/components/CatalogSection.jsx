@@ -20,7 +20,10 @@ export default function CatalogSection({ whatsappUrl }) {
       ? CATALOG_ITEMS
       : CATALOG_ITEMS.filter((item) => item.category === activeCategory);
 
-  const showFillerCard = activeCategory === 'all' && visibleItems.length % 3 === 1;
+  const remainder = visibleItems.length % 3;
+  const remainingSlots =
+    activeCategory === 'all' && remainder !== 0 ? 3 - remainder : 0;
+  const showFillerCard = remainingSlots > 0;
 
   return (
     <section id="catalog" aria-labelledby="catalog-heading" className="mt-12">
@@ -142,12 +145,20 @@ export default function CatalogSection({ whatsappUrl }) {
         ))}
 
         {showFillerCard && (
-          <aside className="glass-panel hidden flex-col justify-between rounded-2xl p-6 lg:col-span-2 lg:flex">
+          <aside
+            className={`glass-panel hidden flex-col justify-between rounded-2xl p-6 lg:flex ${
+              remainingSlots === 2 ? 'lg:col-span-2' : 'lg:col-span-1'
+            }`}
+          >
             <div>
               <span className="inline-flex rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium text-emerald-200">
                 Live Tank Videos &amp; Custom Quantities
               </span>
-              <h3 className="mt-4 font-display text-3xl font-semibold text-emerald-50">
+              <h3
+                className={`mt-4 font-display font-semibold text-emerald-50 ${
+                  remainingSlots === 2 ? 'text-3xl' : 'text-2xl leading-snug'
+                }`}
+              >
                 Looking for another species or custom quantity?
               </h3>
               <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-emerald-100/85">
@@ -156,7 +167,11 @@ export default function CatalogSection({ whatsappUrl }) {
                 above ₹2,500.
               </p>
 
-              <ul className="mt-5 grid grid-cols-3 gap-3 text-xs text-emerald-100/85">
+              <ul
+                className={`mt-5 grid gap-3 text-xs text-emerald-100/85 ${
+                  remainingSlots === 2 ? 'grid-cols-3' : 'grid-cols-1'
+                }`}
+              >
                 <li className="rounded-xl border border-emerald-200/15 bg-[#051a17]/75 px-3.5 py-2.5">
                   <p className="font-semibold text-emerald-200">Tank Videos</p>
                   <p className="mt-0.5 text-emerald-100/75">See your exact batch before dispatch</p>
@@ -165,26 +180,32 @@ export default function CatalogSection({ whatsappUrl }) {
                   <p className="font-semibold text-emerald-200">Custom Quantities</p>
                   <p className="mt-0.5 text-emerald-100/75">Ask for singles, groups, or mix packs</p>
                 </li>
-                <li className="rounded-xl border border-emerald-200/15 bg-[#051a17]/75 px-3.5 py-2.5">
-                  <p className="font-semibold text-emerald-200">Free Above ₹2,500</p>
-                  <p className="mt-0.5 text-emerald-100/75">Same-day Rapido / Porter delivery</p>
-                </li>
+                {remainingSlots === 2 && (
+                  <li className="rounded-xl border border-emerald-200/15 bg-[#051a17]/75 px-3.5 py-2.5">
+                    <p className="font-semibold text-emerald-200">Free Above ₹2,500</p>
+                    <p className="mt-0.5 text-emerald-100/75">Same-day Rapido / Porter delivery</p>
+                  </li>
+                )}
               </ul>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-emerald-200/15 pt-5">
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-emerald-200/15 pt-5">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#032111] shadow-[0_0_24px_rgba(37,211,102,0.28)] transition-all hover:scale-[1.02] hover:bg-[#2fe273]"
+                className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-bold text-[#032111] shadow-[0_0_24px_rgba(37,211,102,0.28)] transition-all hover:scale-[1.02] hover:bg-[#2fe273] ${
+                  remainingSlots === 1 ? 'w-full' : ''
+                }`}
               >
-                <WhatsAppIcon className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
                 <span>Request Live Tank Videos on WhatsApp</span>
               </a>
-              <span className="text-xs text-emerald-100/75">
-                Usually replies within minutes
-              </span>
+              {remainingSlots === 2 && (
+                <span className="text-xs text-emerald-100/75">
+                  Usually replies within minutes
+                </span>
+              )}
             </div>
           </aside>
         )}
